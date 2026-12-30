@@ -1,55 +1,29 @@
-<div align="right">
+# 智言 · 表达训练系统设计集
 
-**[English](README.md)** · [简体中文](README.zh-CN.md)
+我把表达训练拆成「了解当前状态、确定训练目标、记录训练证据、对照复测结果」几个环节，在这里整理进步流、画像字段和训练映射方案。
 
-</div>
+## 从这里开始
 
-# zhiyan
+| 文件或目录 | 内容 |
+| --- | --- |
+| [0/01-进步流架构.md](0/01-%E8%BF%9B%E6%AD%A5%E6%B5%81%E6%9E%B6%E6%9E%84.md) | 进步流架构 |
+| [2/03-画像到进步流映射.md](2/03-%E7%94%BB%E5%83%8F%E5%88%B0%E8%BF%9B%E6%AD%A5%E6%B5%81%E6%98%A0%E5%B0%84.md) | 画像与训练映射 |
+| [3/04-数据模型.md](3/04-%E6%95%B0%E6%8D%AE%E6%A8%A1%E5%9E%8B.md) | 数据模型说明 |
+| [5/progress-data-model.zh-CN.json](5/progress-data-model.zh-CN.json) | 进步流数据结构 |
+| [7/01-信息获取架构.md](7/01-%E4%BF%A1%E6%81%AF%E8%8E%B7%E5%8F%96%E6%9E%B6%E6%9E%84.md) | 信息获取方案 |
+| [8/02-问题库与画像字段.md](8/02-%E9%97%AE%E9%A2%98%E5%BA%93%E4%B8%8E%E7%94%BB%E5%83%8F%E5%AD%97%E6%AE%B5.md) | 问题与字段 |
+| [12/user-profile-schema.zh-CN.json](12/user-profile-schema.zh-CN.json) | 画像 schema |
+| [13/index.html](13/index.html) | 页面演示 |
+| [15/奶龙一队ppt_ver1.pptx](15/%E5%A5%B6%E9%BE%99%E4%B8%80%E9%98%9Fppt_ver1.pptx) | 展示材料 |
 
-Design set for a speech-training system — 17 expression profiles, a four-dimension rubric, and the progress-flow model.
+## 使用方法
 
-<sub>HTML · design documentation, numbered stages</sub>
+先读进步流架构，再按编号目录查看映射、模型与信息获取设计。JSON 文件用于讨论字段与数据结构；HTML 页面用于演示交互；PPTX 用演示软件打开。
 
----
+## 当前状态
 
-## What this is
+这是设计与演示资料集，文件之间保留了不同阶段的方案。画像 schema 的 17 项指字段数量，不等于 17 种用户类型；训练得分变化也需要证据支持，不能直接等同能力提升。
 
-The design work behind a speech-practice product, kept as separate documents rather than one long file. Sixteen numbered folders, each one decision.
+## 参考与许可
 
-## The core idea
-
-Most speech tools return a score. A score does not tell you what to change, so the design here centres on three things instead:
-
-**Seventeen expression profiles** — pace, pause frequency, filler rate, emphasis distribution, structural clarity, sentence length variance and so on. Each measurable, each with a threshold band rather than a pass/fail.
-
-**A four-dimension rubric** — structure, coherence, scenario fit, language accuracy. Scored separately so a weak dimension is visible rather than averaged away.
-
-**Issue-to-task mapping** — every finding produces a task. "Pace runs 15% fast in the opening" becomes "re-record the first 30 seconds and hold each sentence to one breath".
-
-## The progress-flow model
-
-The part that took the most thought: how to represent progress when the metric and the task are different things.
-
-```
-baseline recording → evidence → diagnosis → task → re-recording → comparison
-```
-
-A comparison only counts if the task and the re-recording use the same scenario. Otherwise the numbers move for reasons unrelated to the practice.
-
-## Layout
-
-```
-0/  … 15/            sixteen numbered design documents
-README.md
-```
-
-Each folder is self-contained: one decision, its reasoning, and what it rules out.
-
-## Related
-
-- [zhiyan-tedify](https://github.com/YGtemple/zhiyan-tedify) — the product proposal built on this design
-- [Profile](https://github.com/YGtemple) — all projects
-
-## License
-
-MIT
+进步流和反馈机制研究参考 Hattie & Timperley、Shute、Ryan & Deci、Fogg、NN/g、Toastmasters 和 Duolingo 等资料，详见 [进步流来源说明](4/05-来源与验收说明.md)。信息获取与画像设计参考口头表达量表、沟通实验室及用户建模资料，详见 [信息获取来源说明](10/04-来源与验收说明.md)。
